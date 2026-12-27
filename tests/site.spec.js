@@ -183,15 +183,16 @@ test("gallery finishes loading without uncaught JavaScript errors", async ({ pag
 test("boutique entrance works and the store introduction translates in all languages", async ({page}) => {
   await openStaging(page);
   const cases=[
-    {lang:"en",title:"Where every stitch becomes a story.",enter:"ENTER THE BOUTIQUE"},
-    {lang:"te",title:"ప్రతి కుట్టులో ఒక కథ ఉంటుంది.",enter:"బుటిక్‌లోకి రండి"},
-    {lang:"hi",title:"जहाँ हर सिलाई एक कहानी बनती है।",enter:"बुटीक में प्रवेश करें"}
+    {lang:"en",title:"Where every stitch becomes a story.",enter:"ENTER THE BOUTIQUE",room:"Design Gallery"},
+    {lang:"te",title:"ప్రతి కుట్టులో ఒక కథ ఉంటుంది.",enter:"బుటిక్‌లోకి రండి",room:"డిజైన్ గ్యాలరీ"},
+    {lang:"hi",title:"जहाँ हर सिलाई एक कहानी बनती है।",enter:"बुटीक में प्रवेश करें",room:"डिज़ाइन गैलरी"}
   ];
   for(const item of cases){
     await page.locator("#languageSelect").selectOption(item.lang);
     await expect(page.locator("#storeIntro h1")).toHaveText(item.title);
     await expect(page.locator("#enterStore")).toContainText(item.enter);
     await expect(page.locator(".store-rooms a")).toHaveCount(4);
+    await expect(page.locator(".store-rooms a").first().locator("strong")).toHaveText(item.room);
   }
   await page.locator("#languageSelect").selectOption("en");
   await page.locator("#enterStore").click();
@@ -205,4 +206,13 @@ test("skip control bypasses the 3D intro and keeps the main website reachable", 
   await page.locator("#storeSkip").click();
   await expect(page.locator("#storeWorld")).toBeHidden();
   await expect(page.locator("#collection")).toBeVisible();
+});
+
+test("boutique entrance remains usable when the Three.js CDN is unavailable", async ({page}) => {
+  await page.route("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", route => route.abort());
+  await openStaging(page);
+  await expect(page.locator("#storeWorld")).toHaveClass(/store-fallback/, {timeout:7000});
+  await page.locator("#enterStore").click();
+  await expect(page.locator("#storeInteriorUI")).toBeVisible({timeout:5000});
+  await expect(page.locator(".store-rooms a")).toHaveCount(4);
 });
