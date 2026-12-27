@@ -49,6 +49,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xe7c58a,size:.025,transparent:true,opacity:.68}));scene.add(dust);
   try{
     renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:window.devicePixelRatio<2,powerPreference:'low-power'});
+    canvas.dataset.pc3dReady='true';
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
     renderer.setClearColor(0x000000,0);
     renderer.outputColorSpace=THREE.SRGBColorSpace;
