@@ -35,6 +35,8 @@ jobs:
           node --check language.js
           node --check categories.js
           node --check 3d-interactions.js
+          node --check store-world-ui.js
+          node --input-type=module --check < store-world.js
           node --input-type=module --check < 3d-experience.js
           node scripts/check-inline-js.cjs
 
