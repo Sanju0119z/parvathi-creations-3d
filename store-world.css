@@ -20,3 +20,25 @@
 @keyframes storePanelIn{from{opacity:0;transform:translate(25px,-50%)}to{opacity:1;transform:translate(0,-50%)}}
 @media(max-width:700px){.store-world{height:92svh;min-height:650px;max-height:900px}.store-world-shade{background:linear-gradient(0deg,rgba(14,4,8,.94),rgba(14,4,8,.48) 57%,rgba(14,4,8,.18))}.store-topline{padding:18px 17px;font-size:8px;letter-spacing:.14em}.store-intro{left:24px;right:24px;top:auto;bottom:10%;transform:none}.store-intro h1{font-size:clamp(2.7rem,12vw,4.4rem)}.store-intro>p:not(.store-kicker){font-size:13px;max-width:350px}.store-world.is-entering .store-intro{transform:translateY(20px)}.store-interior-ui{top:auto;bottom:65px;right:18px;transform:none;width:calc(100% - 36px)}.store-interior-heading strong{font-size:2.4rem}.store-rooms{gap:7px}.store-rooms a{padding:12px 13px;grid-template-columns:30px 1fr 16px}.store-rooms span{font-size:15px}.store-skip{bottom:17px;right:17px}.store-exit{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){.store-intro,.store-enter,.store-rooms a{transition:none!important;animation:none!important}}
+
+/* Boutique storefront refinements */
+.store-world[hidden]{display:none!important}
+.store-world:focus-within .store-enter,.store-world button:focus-visible,.store-rooms a:focus-visible{outline:3px solid #fff1c8;outline-offset:4px}
+.store-intro h1{max-width:10ch}
+.store-interior-ui[hidden]{display:none!important}
+.store-rooms span strong{display:block;font:500 17px var(--serif)}
+.store-rooms span small{font:400 10px 'DM Sans',sans-serif}
+.store-world.is-entering .store-skip{opacity:0;pointer-events:none}
+.store-fallback{background:radial-gradient(ellipse at 50% 38%,#783447 0,#3a1422 42%,#16070d 100%)}
+.store-fallback:before{content:"";position:absolute;left:50%;top:15%;width:min(76vw,680px);height:70%;transform:translateX(-50%);border:8px double #c49a5d;border-bottom:0;background:linear-gradient(90deg,transparent 0 18%,#d8b47b22 18% 19%,transparent 19% 81%,#d8b47b22 81% 82%,transparent 82%),linear-gradient(180deg,#4d1728 0 17%,#2b0d19 17% 100%);box-shadow:0 0 70px #d5a35a22;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);pointer-events:none}
+.store-world.is-entering .store-intro{opacity:0}
+.store-interior-ui{max-height:calc(100% - 110px);overflow:auto}
+@media(max-width:700px){
+ .store-world{height:100svh;min-height:650px}
+ .store-intro{bottom:8%;left:20px;right:20px}
+ .store-intro h1{max-width:12ch;font-size:clamp(2.5rem,10vw,3.8rem)}
+ .store-interior-ui{bottom:58px;right:14px;width:calc(100% - 28px);max-height:calc(100% - 100px)}
+ .store-rooms span strong{font-size:15px}
+ .store-rooms span small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.store-world *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
