@@ -179,3 +179,30 @@ test("gallery finishes loading without uncaught JavaScript errors", async ({ pag
   await openStaging(page);
   expect(pageErrors).toEqual([]);
 });
+
+test("boutique entrance works and the store introduction translates in all languages", async ({page}) => {
+  await openStaging(page);
+  const cases=[
+    {lang:"en",title:"Where every stitch becomes a story.",enter:"ENTER THE BOUTIQUE"},
+    {lang:"te",title:"ప్రతి కుట్టులో ఒక కథ ఉంటుంది.",enter:"బుటిక్‌లోకి రండి"},
+    {lang:"hi",title:"जहाँ हर सिलाई एक कहानी बनती है।",enter:"बुटीक में प्रवेश करें"}
+  ];
+  for(const item of cases){
+    await page.locator("#languageSelect").selectOption(item.lang);
+    await expect(page.locator("#storeIntro h1")).toHaveText(item.title);
+    await expect(page.locator("#enterStore")).toContainText(item.enter);
+    await expect(page.locator(".store-rooms a")).toHaveCount(4);
+  }
+  await page.locator("#languageSelect").selectOption("en");
+  await page.locator("#enterStore").click();
+  await expect(page.locator("#storeInteriorUI")).toBeVisible({timeout:5000});
+  await expect(page.locator(".store-rooms a").nth(0)).toHaveAttribute("href","#collection");
+  await expect(page.locator(".store-rooms a").nth(3)).toHaveAttribute("href","#contact");
+});
+
+test("skip control bypasses the 3D intro and keeps the main website reachable", async ({page}) => {
+  await openStaging(page);
+  await page.locator("#storeSkip").click();
+  await expect(page.locator("#storeWorld")).toBeHidden();
+  await expect(page.locator("#collection")).toBeVisible();
+});
