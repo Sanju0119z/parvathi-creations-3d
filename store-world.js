@@ -34,9 +34,13 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  // Canopy stripes, steps and entry frame.
  for(let i=0;i<13;i++){box(1.3,.12,1.2,i%2?wall:pale,-7.2+i*1.2,6.1,-.55);}
  box(5.4,5.8,.4,gold,0,3.5,-.15);box(5.1,5.55,.5,dark,0,3.5,.12);
+ // A tiled forecourt makes the first camera position feel outdoors, before the visitor crosses the threshold.
+ const outdoor=new THREE.MeshStandardMaterial({color:0x38252a,roughness:.92});box(18,.25,16,outdoor,0,-.15,8);box(6,.055,12,gold,0,.005,6);box(5.7,.06,11,dark,0,.045,6);
+ for(let z=1;z<12;z+=2){box(5.7,.018,.025,gold,0,.082,z);}
+ for(let x of [-3.1,3.1])box(.025,.018,11,gold,x,.082,6);
  // Hinged double doors pivot from the middle.
- doorL=new THREE.Group();doorL.position.set(-2.55,1.1,.42);scene.add(doorL);box(2.45,4.5,.18,wall,1.225,2.25,0,doorL);box(2.2,4.25,.06,gold,1.225,2.25,.13,doorL);box(1.95,4,.04,dark,1.225,2.25,.18,doorL);
- doorR=new THREE.Group();doorR.position.set(2.55,1.1,.42);scene.add(doorR);box(2.45,4.5,.18,wall,-1.225,2.25,0,doorR);box(2.2,4.25,.06,gold,-1.225,2.25,.13,doorR);box(1.95,4,.04,dark,-1.225,2.25,.18,doorR);
+ doorL=new THREE.Group();doorL.position.set(-2.55,0,.42);scene.add(doorL);box(2.45,4.5,.18,wall,1.225,2.25,0,doorL);box(2.2,4.25,.06,gold,1.225,2.25,.13,doorL);box(1.95,4,.04,dark,1.225,2.25,.18,doorL);
+ doorR=new THREE.Group();doorR.position.set(2.55,0,.42);scene.add(doorR);box(2.45,4.5,.18,wall,-1.225,2.25,0,doorR);box(2.2,4.25,.06,gold,-1.225,2.25,.13,doorR);box(1.95,4,.04,dark,-1.225,2.25,.18,doorR);
  for(let x of [-.3,.3]){const knob=new THREE.Mesh(new THREE.SphereGeometry(.1,16,12),pale);knob.position.set(x,2.2,.3);scene.add(knob);}
  // Interior room: polished floor, ceiling beams, warm chandeliers and distinct craft zones.
  box(18,.25,24,floor,0,-.15,-12);box(18,.3,24,dark,0,9,-12);
