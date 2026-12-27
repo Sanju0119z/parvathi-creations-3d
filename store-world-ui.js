@@ -2,6 +2,7 @@
 (() => {
   const root=document.getElementById("storeWorld");
   if(!root)return;
+  window.setTimeout(()=>{if(!root.classList.contains("store-webgl-ready"))root.classList.add("store-fallback");},4500);
   const enter=document.getElementById("enterStore");
   const interior=document.getElementById("storeInteriorUI");
   const skip=document.getElementById("storeSkip");
