@@ -58,11 +58,10 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const pointer={x:0,y:0,tx:0,ty:0};
   stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();pointer.tx=((e.clientX-r.left)/r.width-.5)*.5;pointer.ty=((e.clientY-r.top)/r.height-.5)*.35;},{passive:true});
   stage.addEventListener('pointerleave',()=>{pointer.tx=0;pointer.ty=0;},{passive:true});
-  const resize=()=>{const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};
+  const resize=()=>{const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();if(reduced)renderer.render(scene,camera);};
   const ro=new ResizeObserver(resize);ro.observe(stage);resize();
-  if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{rafVisible=entries[0].isIntersecting;if(rafVisible&&!reduced)renderer.setAnimationLoop(draw);else if(!rafVisible)renderer.setAnimationLoop(null);});observer.observe(stage);}
+  if('IntersectionObserver' in window){observer=new IntersectionObserver(entries=>{rafVisible=entries[0].isIntersecting;if(rafVisible&&!reduced)renderer.setAnimationLoop(draw);else if(!rafVisible||reduced){if(reduced&&rafVisible)draw();renderer.setAnimationLoop(null);}});observer.observe(stage);}
   function draw(){if(disposed||!renderer)return;const t=performance.now()*.001;pointer.x+=(pointer.tx-pointer.x)*.035;pointer.y+=(pointer.ty-pointer.y)*.035;group.rotation.y=pointer.x+Math.sin(t*.24)*.06;group.rotation.x=-pointer.y+Math.sin(t*.32)*.035;group.rotation.z=reduced?0:t*.045;gem.rotation.y=reduced?0:t*.4;dust.rotation.z=reduced?0:-t*.012;renderer.render(scene,camera);}
-  renderer.setAnimationLoop(draw);
-  if(reduced){renderer.setAnimationLoop(draw);}
+  if(reduced){draw();renderer.setAnimationLoop(null);}else{renderer.setAnimationLoop(draw);}
   window.addEventListener('pagehide',()=>{disposed=true;renderer.setAnimationLoop(null);ro.disconnect();observer?.disconnect();scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});renderer.dispose();},{once:true});
 })();
