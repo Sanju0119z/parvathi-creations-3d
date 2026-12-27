@@ -42,3 +42,6 @@
  .store-rooms span small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.store-world *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.store-world:not(.store-webgl-ready):before{content:"";position:absolute;left:50%;top:15%;width:min(76vw,680px);height:70%;transform:translateX(-50%);border:8px double #c49a5d;border-bottom:0;background:linear-gradient(90deg,transparent 0 18%,#d8b47b22 18% 19%,transparent 19% 81%,#d8b47b22 81% 82%,transparent 82%),linear-gradient(180deg,#4d1728 0 17%,#2b0d19 17% 100%);box-shadow:0 0 70px #d5a35a22;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);pointer-events:none}
+.store-world.store-webgl-ready:before{display:none}
