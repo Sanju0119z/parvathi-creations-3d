@@ -51,34 +51,33 @@
   }
   </script>
   <link rel="stylesheet" href="3d-experience.css?v=1">
-  <link rel="stylesheet" href="store-world.css?v=1">
+  <link rel="stylesheet" href="store-world.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to content</a>
   <section class="store-world" id="storeWorld" aria-label="Interactive Parvathi Creations boutique">
     <canvas id="store3dCanvas" aria-hidden="true"></canvas>
     <div class="store-world-shade"></div>
-    <div class="store-topline"><span>✦ PARVATHI CREATIONS</span><span>YAMJAL · TELANGANA</span></div>
+    <div class="store-topline"><span>✦ PARVATHI CREATIONS</span><span data-en="YAMJAL · TELANGANA" data-te="యంజాల్ · తెలంగాణ" data-hi="यमजल · तेलंगाना">YAMJAL · TELANGANA</span></div>
     <div class="store-intro" id="storeIntro">
-      <p class="store-kicker">A BOUTIQUE EXPERIENCE</p>
-      <h1>Where every stitch<br><em>becomes a story.</em></h1>
-      <p>Step inside Parvathi Creations. Explore the craft, discover each collection and find something made just for you.</p>
-      <button type="button" id="enterStore" class="store-enter">ENTER THE BOUTIQUE <span>↗</span></button>
-      <span class="store-hint">A little world of tradition, made with love.</span>
+      <p class="store-kicker" data-en="A BOUTIQUE EXPERIENCE" data-te="ఒక ప్రత్యేక బుటిక్ అనుభవం" data-hi="एक खास बुटीक अनुभव">A BOUTIQUE EXPERIENCE</p>
+      <h1 data-en="Where every stitch becomes a story." data-te="ప్రతి కుట్టులో ఒక కథ ఉంటుంది." data-hi="जहाँ हर सिलाई एक कहानी बनती है।">Where every stitch becomes a story.</h1>
+      <p data-en="Step inside Parvathi Creations. Explore the craft, discover each collection and find something made just for you." data-te="పార్వతి క్రియేషన్స్‌లోకి అడుగుపెట్టండి. మా కళను, ప్రతి కలెక్షన్‌ను చూసి, మీకోసం ప్రత్యేకంగా రూపొందించిన డిజైన్‌ను కనుగొనండి." data-hi="पार्वती क्रिएशन्स में आपका स्वागत है। हमारी कारीगरी और हर कलेक्शन देखें, और अपने लिए खास डिज़ाइन खोजें।">Step inside Parvathi Creations. Explore the craft, discover each collection and find something made just for you.</p>
+      <button type="button" id="enterStore" class="store-enter" data-en="ENTER THE BOUTIQUE ↗" data-te="బుటిక్‌లోకి రండి ↗" data-hi="बुटीक में प्रवेश करें ↗">ENTER THE BOUTIQUE ↗</button>
+      <span class="store-hint" data-en="A little world of tradition, made with love." data-te="ప్రేమతో రూపొందించిన సంప్రదాయాల చిన్న ప్రపంచం." data-hi="प्यार से सजी परंपरा की एक छोटी-सी दुनिया।">A little world of tradition, made with love.</span>
     </div>
     <div class="store-interior-ui" id="storeInteriorUI" hidden>
-      <div class="store-interior-heading"><span>WELCOME INSIDE</span><strong>Choose your corner</strong></div>
+      <div class="store-interior-heading"><span data-en="WELCOME INSIDE" data-te="లోపలికి స్వాగతం" data-hi="अंदर आपका स्वागत है">WELCOME INSIDE</span><strong data-en="Choose your corner" data-te="మీకు నచ్చిన విభాగాన్ని ఎంచుకోండి" data-hi="अपना पसंदीदा कोना चुनें">Choose your corner</strong></div>
       <nav class="store-rooms" aria-label="Explore boutique sections">
-        <a href="#collection"><b>01</b><span>Design Gallery<small>Blouses · Lehengas · Bridal</small></span><i>↗</i></a>
-        <a href="#craft"><b>02</b><span>Our Craft<small>Made by hand, with care</small></span><i>↗</i></a>
-        <a href="#services"><b>03</b><span>Stitching Studio<small>Custom tailoring & embroidery</small></span><i>↗</i></a>
-        <a href="#contact"><b>04</b><span>Personal Consultation<small>Let's create your design</small></span><i>↗</i></a>
+        <a href="#collection"><b>01</b><span><strong data-en="Design Gallery" data-te="డిజైన్ గ్యాలరీ" data-hi="डिज़ाइन गैलरी">Design Gallery</strong><small data-en="Blouses · Lehengas · Bridal" data-te="బ్లౌజ్‌లు · లెహంగాలు · పెళ్లి దుస్తులు" data-hi="ब्लाउज़ · लहंगे · ब्राइडल">Blouses · Lehengas · Bridal</small></span><i>↗</i></a>
+        <a href="#craft"><b>02</b><span><strong data-en="Our Craft" data-te="మా కళ" data-hi="हमारी कारीगरी">Our Craft</strong><small data-en="Made by hand, with care" data-te="శ్రద్ధతో చేతితో రూపొందించినవి" data-hi="प्यार से हाथों से बनाया गया">Made by hand, with care</small></span><i>↗</i></a>
+        <a href="#services"><b>03</b><span><strong data-en="Stitching Studio" data-te="స్టిచింగ్ స్టూడియో" data-hi="सिलाई स्टूडियो">Stitching Studio</strong><small data-en="Custom tailoring & embroidery" data-te="కస్టమ్ టైలరింగ్ మరియు ఎంబ్రాయిడరీ" data-hi="कस्टम सिलाई और कढ़ाई">Custom tailoring & embroidery</small></span><i>↗</i></a>
+        <a href="#contact"><b>04</b><span><strong data-en="Personal Consultation" data-te="వ్యక్తిగత సంప్రదింపు" data-hi="व्यक्तिगत परामर्श">Personal Consultation</strong><small data-en="Let's create your design" data-te="మీ డిజైన్‌ను కలిసి రూపొందిద్దాం" data-hi="आइए, आपका डिज़ाइन बनाएँ">Let's create your design</small></span><i>↗</i></a>
       </nav>
-      <button type="button" class="store-exit" id="storeExit">Explore the full website ↓</button>
+      <button type="button" class="store-exit" id="storeExit" data-en="Explore the full website ↓" data-te="పూర్తి వెబ్‌సైట్‌ను చూడండి ↓" data-hi="पूरी वेबसाइट देखें ↓">Explore the full website ↓</button>
     </div>
-    <button type="button" class="store-skip" id="storeSkip">Skip 3D intro</button>
+    <button type="button" class="store-skip" id="storeSkip" data-en="Skip 3D intro" data-te="3D పరిచయాన్ని దాటవేయండి" data-hi="3D परिचय छोड़ें">Skip 3D intro</button>
   </section>
-
   <div id="languageWelcome" class="language-welcome" role="dialog" aria-modal="true" aria-labelledby="languageWelcomeTitle" hidden>
     <div class="language-welcome-card">
       <p class="language-welcome-kicker">PARVATHI CREATIONS</p>
@@ -282,7 +281,8 @@
     })();
   </script>
   <script type="module" src="3d-experience.js?v=1"></script>
-  <script type="module" src="store-world.js?v=1"></script>
+  <script src="store-world-ui.js?v=2" defer></script>
+  <script type="module" src="store-world.js?v=2"></script>
   <script src="3d-interactions.js?v=1" defer></script>
 </body>
 </html>
