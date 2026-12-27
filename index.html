@@ -51,9 +51,34 @@
   }
   </script>
   <link rel="stylesheet" href="3d-experience.css?v=1">
+  <link rel="stylesheet" href="store-world.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to content</a>
+  <section class="store-world" id="storeWorld" aria-label="Interactive Parvathi Creations boutique">
+    <canvas id="store3dCanvas" aria-hidden="true"></canvas>
+    <div class="store-world-shade"></div>
+    <div class="store-topline"><span>✦ PARVATHI CREATIONS</span><span>YAMJAL · TELANGANA</span></div>
+    <div class="store-intro" id="storeIntro">
+      <p class="store-kicker">A BOUTIQUE EXPERIENCE</p>
+      <h1>Where every stitch<br><em>becomes a story.</em></h1>
+      <p>Step inside Parvathi Creations. Explore the craft, discover each collection and find something made just for you.</p>
+      <button type="button" id="enterStore" class="store-enter">ENTER THE BOUTIQUE <span>↗</span></button>
+      <span class="store-hint">A little world of tradition, made with love.</span>
+    </div>
+    <div class="store-interior-ui" id="storeInteriorUI" hidden>
+      <div class="store-interior-heading"><span>WELCOME INSIDE</span><strong>Choose your corner</strong></div>
+      <nav class="store-rooms" aria-label="Explore boutique sections">
+        <a href="#collection"><b>01</b><span>Design Gallery<small>Blouses · Lehengas · Bridal</small></span><i>↗</i></a>
+        <a href="#craft"><b>02</b><span>Our Craft<small>Made by hand, with care</small></span><i>↗</i></a>
+        <a href="#services"><b>03</b><span>Stitching Studio<small>Custom tailoring & embroidery</small></span><i>↗</i></a>
+        <a href="#contact"><b>04</b><span>Personal Consultation<small>Let's create your design</small></span><i>↗</i></a>
+      </nav>
+      <button type="button" class="store-exit" id="storeExit">Explore the full website ↓</button>
+    </div>
+    <button type="button" class="store-skip" id="storeSkip">Skip 3D intro</button>
+  </section>
+
   <div id="languageWelcome" class="language-welcome" role="dialog" aria-modal="true" aria-labelledby="languageWelcomeTitle" hidden>
     <div class="language-welcome-card">
       <p class="language-welcome-kicker">PARVATHI CREATIONS</p>
@@ -257,6 +282,7 @@
     })();
   </script>
   <script type="module" src="3d-experience.js?v=1"></script>
+  <script type="module" src="store-world.js?v=1"></script>
   <script src="3d-interactions.js?v=1" defer></script>
 </body>
 </html>
