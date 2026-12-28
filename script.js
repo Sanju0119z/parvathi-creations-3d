@@ -96,7 +96,6 @@
   })();
   const state = { designs: [], category: "all", query: "", sort: "newest", featuredOnly: false, view: "all", status: "loading", offlineFallback: false };
   let loading = false;
-  let heroSlideIndex = 0;
   let heroSlideTimer = null;
   let skeletonHandoffTimer = null;
   let heroSlides = [];
@@ -948,18 +947,19 @@
       return;
     }
     root.hidden = false;
-    heroSlideIndex = Math.min(heroSlideIndex, slides.length - 1);
+    // Keep state local so refreshes and language changes cannot leave stale handlers.
+    let activeIndex = 0;
     dots.replaceChildren();
     slides.forEach((design, index) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "hero-slide-dot";
       dot.setAttribute("aria-label", (pcCurrentLanguage() === "te" ? "డిజైన్ చూడండి " : pcCurrentLanguage() === "hi" ? "डिज़ाइन देखें " : "Show design ") + (index + 1) + ": " + pcTranslateDesignText(design.name || design.categoryLabel || "Boutique design", pcCurrentLanguage(), "name"));
-      dot.addEventListener("click", () => { heroSlideIndex = index; showSlide(); restartTimer(); });
+      dot.addEventListener("click", () => { activeIndex = index; showSlide(); restartTimer(); });
       dots.append(dot);
     });
     function showSlide() {
-      const design = slides[heroSlideIndex];
+      const design = slides[activeIndex];
       // Restart the entrance animation for each manual or automatic slide change.
       root.classList.remove("is-transitioning");
       void root.offsetWidth;
@@ -977,16 +977,16 @@
       name.textContent = pcTranslateDesignText(design.name || design.categoryLabel || "A design made with care", activeLanguage, "name");
       category.textContent = pcTranslateDesignText(design.categoryLabel || "Parvathi Creations", activeLanguage, "category");
       /* Keep the hero synchronous; no remote translation requests on page load. */
-      count.textContent = String(heroSlideIndex + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+      count.textContent = String(activeIndex + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
       Array.from(dots.children).forEach((dot, index) => {
-        dot.classList.toggle("active", index === heroSlideIndex);
-        if (index === heroSlideIndex) dot.setAttribute("aria-current", "true");
+        dot.classList.toggle("active", index === activeIndex);
+        if (index === activeIndex) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
       });
       const multiple = slides.length > 1;
       root.classList.toggle("is-single", !multiple);
     }
-    function move(step) { heroSlideIndex = (heroSlideIndex + step + slides.length) % slides.length; showSlide(); }
+    function move(step) { activeIndex = (activeIndex + step + slides.length) % slides.length; showSlide(); }
     const prev = document.getElementById("heroSlidePrev");
     const next = document.getElementById("heroSlideNext");
     // The first empty-state render hides these controls. Restore them when real slides arrive.
