@@ -347,7 +347,6 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     signContext.strokeRect(18, 18, 1364, 264);
     signContext.textAlign = "center";
     signContext.fillStyle = "#fff0d6";
-    const language = document.documentElement.lang || "en";
     const titleFont = language === "te" ? '600 84px "Noto Sans Telugu", sans-serif' : language === "hi" ? '600 84px "Noto Sans Devanagari", sans-serif' : "italic 84px Georgia";
     const subFont = language === "te" ? '500 30px "Noto Sans Telugu", sans-serif' : language === "hi" ? '500 30px "Noto Sans Devanagari", sans-serif' : "30px Georgia";
     signContext.font = titleFont;
