@@ -1,19 +1,36 @@
-# Parvathi Creations — 3D Boutique Experience
+# Parvathi Creations — Immersive 3D Boutique
 
-A separate public website project for Parvathi Creations. The original website and its database remain in the original repository.
+A fresh, independent, mobile-first boutique website. The original website, Supabase database, existing designs and owner accounts are left untouched.
 
-## Features
-- Interactive Three.js embroidery-inspired 3D ornament with pointer response and reduced-motion support.
-- Existing Parvathi Creations gallery connected to the existing Supabase project using its public publishable key and existing RLS policies.
-- English, Telugu and Hindi language selector.
-- Mobile-first layout, accessible navigation, WhatsApp enquiry, location map and social links.
-- Existing boutique photos remain hosted by the original site; no stock imagery is introduced.
+## Customer experience
+- Three.js storefront exterior with an animated entrance and an explorable boutique interior.
+- Four interior display areas for the design gallery, embroidery, stitching studio and bridal/occasionwear.
+- Procedural 3D mannequins with shaped garments, layered fabric, borders, threadwork, pearl details and jewellery.
+- 3D perspective styling for the gallery, service panels, craft feature and contact sections.
+- Drag-to-look interaction, reduced-motion support and a CSS fallback when WebGL is unavailable.
+- Real uploaded design photos remain authentic and are shown in interactive 3D-framed cards with details, prices, design codes, favourites and WhatsApp enquiries.
+- English, Telugu and Hindi translations for the page and 3D signage.
+- Google Maps is loaded only after a visitor asks to open it, keeping initial mobile loading lighter.
+- Local copies of the boutique logo and hero image; no stock photos.
+
+## Architecture
+- `store-world.js`: Three.js scene, storefront, interior and 3D garments.
+- `store-world-ui.js`: accessible entrance controls, fallback and deferred map loading.
+- `boutique-3d.css`: new visual system and 3D page styling.
+- `script.js`, `categories.js`, `language.js`: gallery, category and translation logic.
+- `admin.html`: owner dashboard and existing authentication flow.
+
+The gallery continues to use the existing Supabase project through its public publishable key and current RLS policies. No service-role key is used in the browser, and this project does not change the database schema or records.
 
 ## Run locally
-Open `index.html` through a local static server (ES modules require HTTP/HTTPS), e.g. `python -m http.server 8000`.
+Serve the repository over HTTP/HTTPS because the Three.js scene uses ES modules. For example:
+
+```sh
+python -m http.server 8000
+```
 
 ## Publish
-GitHub Pages is configured to publish the `main` branch. See repository Settings → Pages if the Actions deployment needs its first-time authorization.
+GitHub Pages deploys the `main` branch through the repository's Actions workflow.
 
-## Notes
-The gallery uses the current Supabase project and its public browser key. Never place a Supabase service-role key in frontend code. Protect all write operations with RLS and admin authentication.
+## Security
+Keep all database write restrictions in Supabase RLS and owner authentication. Never add a service-role key to frontend code.
