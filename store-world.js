@@ -97,18 +97,93 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     return panel;
   }
 
+  function addTube(points, radius, material, parent) {
+    const curve = new THREE.CatmullRomCurve3(points.map(point => new THREE.Vector3(point[0], point[1], point[2])));
+    const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 28, radius, 7, false), material);
+    parent.add(mesh);
+    return mesh;
+  }
+
   function addMannequin(x, z, dressColor, scale = 1) {
     const group = new THREE.Group();
     group.position.set(x, 0, z);
     group.scale.setScalar(scale);
     scene.add(group);
-    addCylinder(0.16, 0.2, 1.5, materials.gold, 0, 0.85, 0, group);
-    addCylinder(0.2, 0.34, 0.6, materials.cream, 0, 1.9, 0, group);
-    addSphere(0.22, materials.cream, 0, 2.45, 0, group);
-    addCylinder(0.7, 0.2, 1.55, new THREE.MeshStandardMaterial({ color: dressColor, roughness: 0.42, side: THREE.DoubleSide }), 0, 0.9, 0, group, 32);
-    addCylinder(0.12, 0.16, 0.9, materials.cream, -0.48, 1.55, 0, group);
-    addCylinder(0.12, 0.16, 0.9, materials.cream, 0.48, 1.55, 0, group);
-    addCylinder(0.06, 0.06, 1.25, materials.gold, 0, 0.08, 0, group);
+
+    const fabric = new THREE.MeshStandardMaterial({ color: dressColor, roughness: 0.48, side: THREE.DoubleSide });
+    const blouseFabric = new THREE.MeshStandardMaterial({ color: dressColor, roughness: 0.38, metalness: 0.08 });
+    const thread = new THREE.MeshStandardMaterial({ color: 0xe4c27e, metalness: 0.66, roughness: 0.3 });
+    const pearl = new THREE.MeshStandardMaterial({ color: 0xf3e5d0, metalness: 0.18, roughness: 0.2 });
+    const hair = new THREE.MeshStandardMaterial({ color: 0x24131b, roughness: 0.9 });
+
+    // Tailored lehenga skirt, shaped as a real revolved 3D garment rather than a flat cone.
+    const skirtProfile = [
+      new THREE.Vector2(0.32, 0.02), new THREE.Vector2(0.38, 0.16),
+      new THREE.Vector2(0.48, 0.4), new THREE.Vector2(0.62, 0.76),
+      new THREE.Vector2(0.76, 1.1), new THREE.Vector2(0.82, 1.34)
+    ];
+    const skirt = new THREE.Mesh(new THREE.LatheGeometry(skirtProfile, 36), fabric);
+    skirt.position.y = 0.12;
+    group.add(skirt);
+
+    // Fitted blouse and neckline.
+    const blouseProfile = [
+      new THREE.Vector2(0.2, 0), new THREE.Vector2(0.29, 0.16),
+      new THREE.Vector2(0.32, 0.42), new THREE.Vector2(0.24, 0.66),
+      new THREE.Vector2(0.17, 0.82)
+    ];
+    const blouse = new THREE.Mesh(new THREE.LatheGeometry(blouseProfile, 28), blouseFabric);
+    blouse.position.y = 1.43;
+    group.add(blouse);
+    addCylinder(0.11, 0.12, 0.2, materials.cream, 0, 2.25, 0, group);
+    addSphere(0.2, materials.cream, 0, 2.55, 0, group);
+    addSphere(0.205, hair, 0, 2.61, -0.075, group);
+
+    // Sleeves, arms and embellished cuffs.
+    const leftSleeve = addCylinder(0.1, 0.16, 0.62, blouseFabric, -0.39, 1.93, 0, group);
+    leftSleeve.rotation.z = 0.28;
+    const rightSleeve = addCylinder(0.1, 0.16, 0.62, blouseFabric, 0.39, 1.93, 0, group);
+    rightSleeve.rotation.z = -0.28;
+    const leftArm = addCylinder(0.065, 0.085, 0.7, materials.cream, -0.52, 1.48, 0.015, group);
+    leftArm.rotation.z = 0.22;
+    const rightArm = addCylinder(0.065, 0.085, 0.7, materials.cream, 0.52, 1.48, 0.015, group);
+    rightArm.rotation.z = -0.22;
+    for (const side of [-1, 1]) {
+      const cuff = new THREE.Mesh(new THREE.TorusGeometry(0.125, 0.022, 8, 24), thread);
+      cuff.rotation.x = Math.PI / 2;
+      cuff.position.set(side * 0.64, 1.23, 0.02);
+      group.add(cuff);
+      addSphere(0.045, pearl, side * 0.69, 1.1, 0.03, group);
+    }
+
+    // Three-dimensional waist jewellery and embroidered borders.
+    const waist = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.035, 10, 36), thread);
+    waist.rotation.x = Math.PI / 2;
+    waist.position.y = 1.58;
+    group.add(waist);
+    for (const [y, radius] of [[0.42, 0.49], [0.68, 0.59], [0.96, 0.71], [1.22, 0.79]]) {
+      const border = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.018, 7, 40), thread);
+      border.rotation.x = Math.PI / 2;
+      border.position.y = y;
+      group.add(border);
+    }
+    // Fine vertical threadwork and pearl motifs on the front of the skirt.
+    for (const x of [-0.36, -0.18, 0, 0.18, 0.36]) {
+      addTube([[x * 0.45, 1.35, 0.16], [x * 0.72, 0.9, 0.46], [x, 0.42, 0.68]], 0.012, thread, group);
+      for (const y of [0.55, 0.82, 1.08]) addSphere(0.035, pearl, x * (0.5 + y * 0.42), y, 0.45 + (1.1 - y) * 0.18, group);
+    }
+    // A soft draped dupatta curves from the shoulder to the lehenga hem.
+    const dupatta = new THREE.MeshStandardMaterial({ color: 0xe8d2ad, roughness: 0.58, transparent: true, opacity: 0.88, side: THREE.DoubleSide });
+    addTube([[-0.3, 2.1, 0.08], [-0.58, 1.72, 0.18], [-0.48, 1.12, 0.44], [-0.22, 0.42, 0.68]], 0.055, dupatta, group);
+    addTube([[-0.24, 0.42, 0.68], [0, 0.34, 0.7], [0.22, 0.42, 0.68]], 0.025, thread, group);
+
+    // Necklace, earrings, stand and circular brass foot.
+    const necklace = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.025, 8, 32), thread);
+    necklace.rotation.x = Math.PI / 2;
+    necklace.position.set(0, 2.12, 0.08);
+    group.add(necklace);
+    for (const side of [-1, 1]) addSphere(0.055, thread, side * 0.22, 2.47, 0.04, group);
+    addCylinder(0.06, 0.06, 1.15, materials.gold, 0, 0.04, 0, group);
     addCylinder(0.42, 0.42, 0.08, materials.gold, 0, 0.02, 0, group);
     return group;
   }
