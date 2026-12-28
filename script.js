@@ -436,10 +436,7 @@
     });
     return result;
   }
-  function pcCurrentLanguage() {
-    try { return localStorage.getItem("parvathiLanguage") || document.documentElement.lang || "en"; }
-    catch (_) { return document.documentElement.lang || "en"; }
-  }
+  function pcCurrentLanguage() { return "en"; }
 
   function pcUiText(key) {
     const labels = {
@@ -602,6 +599,7 @@
     catch (_) { return {}; }
   }
   async function pcTranslateDesignTextAsync(value, language, kind) {
+    return typeof value === "string" ? value.trim() : "";
     const original = typeof value === "string" ? value.trim() : "";
     if (!original) return original;
     // English is the source language for most records. Translate only text that
