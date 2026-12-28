@@ -67,3 +67,7 @@
 @media(prefers-reduced-motion:reduce){
   .store-world,.store-world *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+.store-look-hint{display:block;margin-top:8px;color:#d9c5b2;font-size:9px;line-height:1.5;letter-spacing:.04em}
+.store-interior-heading{max-width:100%}
+@media(max-width:700px){.store-look-hint{font-size:8px}}
