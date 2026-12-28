@@ -79,10 +79,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
       ctx.textBaseline = "middle";
       ctx.fillStyle = "#fff0d6";
       let size = 54;
-      ctx.font = "600 " + size + "px Georgia";
+      const language = document.documentElement.lang || "en";
+      const family = language === "te" ? '"Noto Sans Telugu", sans-serif' : language === "hi" ? '"Noto Sans Devanagari", sans-serif' : "Georgia";
+      ctx.font = "600 " + size + "px " + family;
       while (ctx.measureText(value).width > 690 && size > 30) {
         size -= 2;
-        ctx.font = "600 " + size + "px Georgia";
+        ctx.font = "600 " + size + "px " + family;
       }
       ctx.fillText(value, 384, 98);
       texture.needsUpdate = true;
@@ -345,9 +347,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     signContext.strokeRect(18, 18, 1364, 264);
     signContext.textAlign = "center";
     signContext.fillStyle = "#fff0d6";
-    signContext.font = "italic 84px Georgia";
+    const language = document.documentElement.lang || "en";
+    const titleFont = language === "te" ? '600 84px "Noto Sans Telugu", sans-serif' : language === "hi" ? '600 84px "Noto Sans Devanagari", sans-serif' : "italic 84px Georgia";
+    const subFont = language === "te" ? '500 30px "Noto Sans Telugu", sans-serif' : language === "hi" ? '500 30px "Noto Sans Devanagari", sans-serif' : "30px Georgia";
+    signContext.font = titleFont;
     signContext.fillText(copy[0], 700, 132);
-    signContext.font = "30px Georgia";
+    signContext.font = subFont;
     signContext.fillText(copy[1], 700, 215);
     signTexture.needsUpdate = true;
   }
@@ -494,6 +499,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
   updateSign(document.documentElement.lang || "en");
   document.addEventListener("parvathi-language-changed", updateLabels);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateLabels).catch(() => {});
   document.addEventListener("visibilitychange", draw);
   window.addEventListener("pagehide", () => {
     cancelAnimationFrame(animationFrame);
