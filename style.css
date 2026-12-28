@@ -453,3 +453,10 @@ button,a,.button,.header-cta,.footer-map-directions{-webkit-tap-highlight-color:
 @media(max-width:760px){.pc-atelier{grid-template-columns:1fr;padding:66px 6.3% 54px;gap:30px}.pc-atelier-copy{max-width:620px}.pc-atelier-stage{min-height:340px}.pc-atelier-copy h2{max-width:420px}.pc-atelier-caption{left:16px;right:16px;bottom:14px;font-size:8px}}
 @media(max-width:380px){.pc-atelier-stage{min-height:280px}.pc-atelier-caption{letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}.pc-atelier-link span{transition:none}}
+
+
+/* Keep hero controls above the linked image/caption stacking contexts on touch and desktop. */
+.hero-slider{isolation:isolate}
+.hero-slide-link{z-index:0}
+.hero-slide-arrow,.hero-slide-dots,.hero-slide-count{z-index:5;pointer-events:auto}
+.hero-slide-arrow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
