@@ -86,36 +86,24 @@ async function openStaging(page) {
   await expect(page.locator(".collection-skeleton")).toHaveCount(0);
 }
 
-test("English, Telugu and Hindi switch all static footer labels correctly", async ({ page }) => {
+test("public website remains English-only", async ({ page }) => {
   await openStaging(page);
-  const cases = [
-    { lang: "en", location: "Visit our boutique", youtube: "YouTube", phone: "Call us" },
-    { lang: "te", location: "మా బుటిక్‌ను సందర్శించండి", youtube: "యూట్యూబ్", phone: "కాల్ చేయండి" },
-    { lang: "hi", location: "हमारे बुटीक आएँ", youtube: "यूट्यूब", phone: "कॉल करें" }
-  ];
-
-  for (const item of cases) {
-    await page.locator("#languageSelect").selectOption(item.lang);
-    await expect(page.locator("html")).toHaveAttribute("lang", item.lang);
-    await expect(page.locator("#footerLocationTitle")).toHaveText(item.location);
-    await expect(page.locator(".footer-links a[href*='youtube.com']")).toContainText(item.youtube);
-    await expect(page.locator(".footer-links a[href^='tel:']")).toHaveText(item.phone);
-  }
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator(".main-nav")).toContainText(["Home", "Collection", "Our Craft", "Services", "Contact"]);
+  await expect(page.locator("#footerLocationTitle")).toHaveText("Visit our boutique");
+  await expect(page.locator(".footer-links a[href*='youtube.com']")).toContainText("YouTube");
+  await expect(page.locator(".footer-links a[href^='tel:']")).toHaveText("Call us");
+  await expect(page.locator(".language-picker, #languageWelcome")).toHaveCount(0);
 });
 
-test("uploaded design names and descriptions translate after switching language", async ({ page }) => {
+test("uploaded design names and descriptions remain in their original English", async ({ page }) => {
   await openStaging(page);
-  await page.locator("#languageSelect").selectOption("te");
-  await expect(page.locator(".card-label h3").first()).toHaveText("గుండ్రని మెడ పూల కంప్యూటర్ ఎంబ్రాయిడరీ వర్క్");
+  await expect(page.locator(".card-label h3").first()).toHaveText("Round-Neck Floral Computer Embroidery Work");
   await page.locator(".design-image-trigger").first().click();
   await page.locator(".pc-photo-viewer-details").click();
   await expect(page.locator(".design-details-dialog")).toBeVisible();
-  await expect(page.locator(".design-details-description")).toContainText("ముందు మెడ డిజైన్");
-  await page.locator(".design-details-close").click();
-  await page.locator("#languageSelect").selectOption("hi");
-  await page.locator(".design-image-trigger").first().click();
-  await page.locator(".pc-photo-viewer-details").click();
-  await expect(page.locator(".design-details-description")).toContainText("आगे की नेकलाइन");
+  await expect(page.locator(".design-details-description")).toContainText("Front Neckline");
+  await expect(page.locator(".design-details-description")).toContainText("Back Neckline");
 });
 
 test("untrusted design text is rendered as text, not executable HTML", async ({ page }) => {
