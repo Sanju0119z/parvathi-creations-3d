@@ -54,4 +54,16 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !root.hidden) skipIntro();
   });
+
+  // Maps are a third-party network request. Keep the page light until a visitor asks for it.
+  const mapButton = document.getElementById("loadBoutiqueMap");
+  const mapFrame = document.querySelector(".footer-map-frame iframe");
+  mapButton?.addEventListener("click", () => {
+    if (!mapFrame) return;
+    const mapUrl = mapFrame.dataset.src;
+    if (!mapUrl) return;
+    mapFrame.src = mapUrl;
+    mapButton.hidden = true;
+    mapFrame.focus?.({ preventScroll: true });
+  });
 })();
