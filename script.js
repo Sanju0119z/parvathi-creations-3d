@@ -989,8 +989,16 @@
     function move(step) { heroSlideIndex = (heroSlideIndex + step + slides.length) % slides.length; showSlide(); }
     const prev = document.getElementById("heroSlidePrev");
     const next = document.getElementById("heroSlideNext");
-    if (prev) prev.onclick = () => { move(-1); restartTimer(); };
-    if (next) next.onclick = () => { move(1); restartTimer(); };
+    // The first empty-state render hides these controls. Restore them when real slides arrive.
+    const hasMultipleSlides = slides.length > 1;
+    if (prev) {
+      prev.hidden = !hasMultipleSlides;
+      prev.onclick = () => { move(-1); restartTimer(); };
+    }
+    if (next) {
+      next.hidden = !hasMultipleSlides;
+      next.onclick = () => { move(1); restartTimer(); };
+    }
     function restartTimer() {
       if (heroSlideTimer) window.clearInterval(heroSlideTimer);
       heroSlideTimer = null;
