@@ -134,6 +134,8 @@ test("untrusted design text is rendered as text, not executable HTML", async ({ 
 });
 
 test("featured hero slider responds to next and previous controls", async ({ page }) => {
+  // Keep the carousel deterministic while checking manual controls.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await openStaging(page);
   await expect(page.locator("#heroSlideNext")).toBeVisible();
   await expect(page.locator("#heroSlideCount")).toContainText("01 / 02");
@@ -215,4 +217,12 @@ test("boutique entrance remains usable when the Three.js CDN is unavailable", as
   await page.locator("#enterStore").click();
   await expect(page.locator("#storeInteriorUI")).toBeVisible({timeout:5000});
   await expect(page.locator(".store-rooms a")).toHaveCount(4);
+});
+
+test("interactive map stays unloaded until a visitor requests it", async ({ page }) => {
+  await openStaging(page);
+  const frame = page.locator(".footer-map-frame iframe");
+  await expect(frame).toHaveAttribute("src", "about:blank");
+  await expect(frame).toHaveAttribute("data-src", /google\.com\/maps/);
+  await expect(page.locator("#loadBoutiqueMap")).toBeVisible();
 });
