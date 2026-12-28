@@ -48,3 +48,22 @@
 
 @keyframes storePanelInMobile{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.store-interior-ui{animation:storePanelInMobile .8s both}}
+
+
+/* Final interaction and low-motion polish */
+#store3dCanvas{touch-action:pan-y;cursor:grab}
+#store3dCanvas:active{cursor:grabbing}
+.store-world.is-inside .store-intro{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-48%)}
+.store-world.is-inside .store-skip{display:none}
+.store-world[aria-busy="true"] .store-enter{opacity:.72;cursor:wait}
+.store-enter:disabled{opacity:.7;cursor:wait}
+.store-interior-ui{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c49a5d transparent}
+.store-interior-ui::-webkit-scrollbar{width:5px}
+.store-interior-ui::-webkit-scrollbar-thumb{background:#c49a5d;border-radius:9px}
+@media(max-width:700px){
+  .store-world.is-inside .store-interior-ui{bottom:20px;max-height:calc(100% - 80px)}
+  .store-world.is-inside .store-interior-heading strong{font-size:2rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .store-world,.store-world *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
