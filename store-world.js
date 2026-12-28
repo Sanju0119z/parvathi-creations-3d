@@ -118,9 +118,9 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
     // Tailored lehenga skirt, shaped as a real revolved 3D garment rather than a flat cone.
     const skirtProfile = [
-      new THREE.Vector2(0.32, 0.02), new THREE.Vector2(0.38, 0.16),
-      new THREE.Vector2(0.48, 0.4), new THREE.Vector2(0.62, 0.76),
-      new THREE.Vector2(0.76, 1.1), new THREE.Vector2(0.82, 1.34)
+      new THREE.Vector2(0.82, 0.02), new THREE.Vector2(0.78, 0.16),
+      new THREE.Vector2(0.68, 0.4), new THREE.Vector2(0.56, 0.76),
+      new THREE.Vector2(0.44, 1.1), new THREE.Vector2(0.34, 1.34)
     ];
     const skirt = new THREE.Mesh(new THREE.LatheGeometry(skirtProfile, 36), fabric);
     skirt.position.y = 0.12;
@@ -161,7 +161,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
     waist.rotation.x = Math.PI / 2;
     waist.position.y = 1.58;
     group.add(waist);
-    for (const [y, radius] of [[0.42, 0.49], [0.68, 0.59], [0.96, 0.71], [1.22, 0.79]]) {
+    for (const [y, radius] of [[0.28, 0.78], [0.55, 0.67], [0.83, 0.55], [1.1, 0.42]]) {
       const border = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.018, 7, 40), thread);
       border.rotation.x = Math.PI / 2;
       border.position.y = y;
@@ -444,45 +444,52 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   root.addEventListener("store:enter", animateEntrance);
   if (root.dataset.enterRequested === "true") animateEntrance();
 
-  // A gentle pointer parallax gives the 3D storefront depth without a permanent render loop.
-  let pointerX = 0;
-  let pointerY = 0;
-  let dragging = false;
-  let lastX = 0;
-  let lastY = 0;
-  canvas.addEventListener("pointerdown", event => {
-    if (entering) return;
-    dragging = true;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    canvas.setPointerCapture?.(event.pointerId);
-  });
-  canvas.addEventListener("pointermove", event => {
-    if (entering) return;
-    if (dragging) {
-      pointerX = THREE.MathUtils.clamp(pointerX + (event.clientX - lastX) * 0.012, -0.8, 0.8);
-      pointerY = THREE.MathUtils.clamp(pointerY + (event.clientY - lastY) * 0.008, -0.35, 0.35);
+  // A gentle drag-to-look interaction is disabled when reduced motion is requested.
+  if (!reducedMotion) {
+    let pointerX = 0;
+    let pointerY = 0;
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    canvas.addEventListener("pointerdown", event => {
+      if (entering) return;
+      dragging = true;
       lastX = event.clientX;
       lastY = event.clientY;
-    } else {
-      const rect = canvas.getBoundingClientRect();
-      pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.42;
-      pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.18;
-    }
-    const base = inside ? insideTarget : outsideTarget;
-    camera.lookAt(base.x + pointerX, base.y - pointerY, base.z);
-    draw();
-  });
-  const releasePointer = () => { dragging = false; };
-  canvas.addEventListener("pointerup", releasePointer);
-  canvas.addEventListener("pointercancel", releasePointer);
-  canvas.addEventListener("pointerleave", () => {
-    if (!dragging) {
-      pointerX = 0;
-      pointerY = 0;
-      camera.lookAt(inside ? insideTarget : outsideTarget);
+      canvas.setPointerCapture?.(event.pointerId);
+    });
+    canvas.addEventListener("pointermove", event => {
+      if (entering) return;
+      if (dragging) {
+        pointerX = THREE.MathUtils.clamp(pointerX + (event.clientX - lastX) * 0.012, -0.8, 0.8);
+        pointerY = THREE.MathUtils.clamp(pointerY + (event.clientY - lastY) * 0.008, -0.35, 0.35);
+        lastX = event.clientX;
+        lastY = event.clientY;
+      } else {
+        const rect = canvas.getBoundingClientRect();
+        pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.42;
+        pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.18;
+      }
+      const base = inside ? insideTarget : outsideTarget;
+      camera.lookAt(base.x + pointerX, base.y - pointerY, base.z);
       draw();
-    }
+    });
+    const releasePointer = () => { dragging = false; };
+    canvas.addEventListener("pointerup", releasePointer);
+    canvas.addEventListener("pointercancel", releasePointer);
+    canvas.addEventListener("pointerleave", () => {
+      if (!dragging) {
+        pointerX = 0;
+        pointerY = 0;
+        camera.lookAt(inside ? insideTarget : outsideTarget);
+        draw();
+      }
+    });
+  }
+  canvas.addEventListener("webglcontextlost", event => {
+    event.preventDefault();
+    root.classList.remove("store-webgl-ready");
+    root.classList.add("store-fallback");
   });
 
   updateSign(document.documentElement.lang || "en");
