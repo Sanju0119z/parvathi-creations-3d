@@ -60,7 +60,11 @@ jobs:
           exit 1
 
       - name: Run customer-flow and responsive browser tests
-        run: npx playwright test --reporter=json > test-results.json
+        run: npx playwright test
+
+      - name: Print browser-test failure report
+        if: failure()
+        run: cat test-results.json || true
 
       - name: Add browser-test failure details to the pull request
         if: failure() && github.event_name == 'pull_request'
@@ -114,5 +118,6 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            test-results.json
           if-no-files-found: ignore
           retention-days: 14
