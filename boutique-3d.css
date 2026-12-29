@@ -257,3 +257,9 @@ button,a,select{-webkit-tap-highlight-color:transparent}
 .map-load-button[hidden]{display:none!important}
 @media(max-width:700px){.section-topline{flex-wrap:wrap}.section-topline .section-index{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.pc-photo-viewer-image,.design-action,.design-details-dialog{transition:none!important}}
+
+/* Hero carousel controls must sit above the full-size linked image on every device. */
+.hero-slider{isolation:isolate}
+.hero-slide-link{z-index:0}
+.hero-slide-arrow{z-index:20;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero-slide-dots,.hero-slide-count{z-index:20;pointer-events:auto}
