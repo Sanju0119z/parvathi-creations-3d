@@ -135,6 +135,22 @@ test("featured hero slider responds to next and previous controls", async ({ pag
   await expect(page.locator("#heroSlideCount")).toContainText("01 / 02");
 });
 
+
+test("hero carousel controls provide accessible touch targets", async ({page}) => {
+  await openStaging(page);
+  for (const selector of ["#heroSlidePrev", "#heroSlideNext", ".hero-slide-dot"]) {
+    const controls = page.locator(selector);
+    for (let index = 0; index < await controls.count(); index++) {
+      const size = await controls.nth(index).evaluate(element => {
+        const rect = element.getBoundingClientRect();
+        return { width: rect.width, height: rect.height };
+      });
+      expect(size.width, selector + " width").toBeGreaterThanOrEqual(44);
+      expect(size.height, selector + " height").toBeGreaterThanOrEqual(44);
+    }
+  }
+});
+
 test("small mobile and tablet widths do not cause page-level horizontal overflow", async ({ page }) => {
   await openStaging(page);
   for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
