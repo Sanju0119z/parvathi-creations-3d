@@ -9,7 +9,7 @@ A fresh, independent, mobile-first boutique website. The original website, Supab
 - 3D perspective styling for the gallery, service panels, craft feature and contact sections.
 - Drag-to-look interaction, reduced-motion support and a CSS fallback when WebGL is unavailable.
 - Real uploaded design photos remain authentic and are shown in interactive 3D-framed cards with details, prices, design codes, favourites and WhatsApp enquiries.
-- English, Telugu and Hindi translations for the page and 3D signage.
+- English-only customer experience and clear English signage throughout the 3D store.
 - Google Maps is loaded only after a visitor asks to open it, keeping initial mobile loading lighter.
 - Local copies of the boutique logo and hero image; no stock photos.
 
@@ -17,7 +17,7 @@ A fresh, independent, mobile-first boutique website. The original website, Supab
 - `store-world.js`: Three.js scene, storefront, interior and 3D garments.
 - `store-world-ui.js`: accessible entrance controls, fallback and deferred map loading.
 - `boutique-3d.css`: new visual system and 3D page styling.
-- `script.js`, `categories.js`, `language.js`: gallery, category and translation logic.
+- `script.js`, `categories.js`, `language.js`: gallery, category and English-only language configuration.
 - `admin.html`: owner dashboard and existing authentication flow.
 
 The gallery continues to use the existing Supabase project through its public publishable key and current RLS policies. No service-role key is used in the browser, and this project does not change the database schema or records.
