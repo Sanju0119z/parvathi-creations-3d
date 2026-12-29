@@ -89,7 +89,9 @@ async function openStaging(page) {
 test("public website remains English-only", async ({ page }) => {
   await openStaging(page);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator(".main-nav")).toContainText(["Home", "Collection", "Our Craft", "Services", "Contact"]);
+  for (const label of ["Home", "Collection", "Our Craft", "Services", "Contact"]) {
+    await expect(page.locator(".main-nav a").filter({ hasText: label })).toHaveCount(1);
+  }
   await expect(page.locator("#footerLocationTitle")).toHaveText("Visit our boutique");
   await expect(page.locator(".footer-links a[href*='youtube.com']")).toContainText("YouTube");
   await expect(page.locator(".footer-links a[href^='tel:']")).toHaveText("Call us");
@@ -137,7 +139,6 @@ test("small mobile and tablet widths do not cause page-level horizontal overflow
   await openStaging(page);
   for (const width of [320, 360, 375, 390, 430, 768, 1024]) {
     await page.setViewportSize({ width, height: 850 });
-    await page.locator("#languageSelect").selectOption("te");
     const dimensions = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth,
@@ -170,21 +171,14 @@ test("gallery finishes loading without uncaught JavaScript errors", async ({ pag
   expect(pageErrors).toEqual([]);
 });
 
-test("boutique entrance works and the store introduction translates in all languages", async ({page}) => {
+test("boutique entrance and room navigation remain clear in English", async ({page}) => {
   await openStaging(page);
-  const cases=[
-    {lang:"en",title:"Where every stitch becomes a story.",enter:"ENTER THE BOUTIQUE",room:"Design Gallery"},
-    {lang:"te",title:"ప్రతి కుట్టులో ఒక కథ ఉంటుంది.",enter:"బుటిక్‌లోకి రండి",room:"డిజైన్ గ్యాలరీ"},
-    {lang:"hi",title:"जहाँ हर सिलाई एक कहानी बनती है।",enter:"बुटीक में प्रवेश करें",room:"डिज़ाइन गैलरी"}
-  ];
-  for(const item of cases){
-    await page.locator("#languageSelect").selectOption(item.lang);
-    await expect(page.locator("#storeIntro h1")).toHaveText(item.title);
-    await expect(page.locator("#enterStore")).toContainText(item.enter);
-    await expect(page.locator(".store-rooms a")).toHaveCount(4);
-    await expect(page.locator(".store-rooms a").first().locator("strong")).toHaveText(item.room);
-  }
-  await page.locator("#languageSelect").selectOption("en");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#storeIntro h1")).toHaveText("Where every stitch becomes a story.");
+  await expect(page.locator("#enterStore")).toContainText("ENTER THE BOUTIQUE");
+  await expect(page.locator(".store-rooms a")).toHaveCount(4);
+  await expect(page.locator(".store-rooms a").first().locator("strong")).toHaveText("Design Gallery");
+  await expect(page.locator(".language-picker, #languageSelect, #languageWelcome")).toHaveCount(0);
   await page.locator("#enterStore").click();
   await expect(page.locator("#storeInteriorUI")).toBeVisible({timeout:5000});
   await expect(page.locator(".store-rooms a").nth(0)).toHaveAttribute("href","#collection");
