@@ -263,3 +263,10 @@ button,a,select{-webkit-tap-highlight-color:transparent}
 .hero-slide-link{z-index:0}
 .hero-slide-arrow{z-index:20;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hero-slide-dots,.hero-slide-count{z-index:20;pointer-events:auto}
+
+/* Accessible carousel targets: generous hit areas for touch, pointer and keyboard users. */
+.hero-slide-arrow{width:44px;height:44px;min-width:44px;min-height:44px}
+.hero-slide-dots button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center;position:relative}
+.hero-slide-dots button::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#fff;transition:width .2s,background .2s}
+.hero-slide-dots button[aria-current=true]::before{width:22px;background:#f1d19a}
+.hero-slide-arrow:focus-visible,.hero-slide-dots button:focus-visible{outline:3px solid #f1d19a;outline-offset:3px}
