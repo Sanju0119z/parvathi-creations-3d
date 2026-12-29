@@ -991,12 +991,24 @@
     const hasMultipleSlides = slides.length > 1;
     if (prev) {
       prev.hidden = !hasMultipleSlides;
-      prev.onclick = () => { move(-1); restartTimer(); };
+      prev.onclick = null;
     }
     if (next) {
       next.hidden = !hasMultipleSlides;
-      next.onclick = () => { move(1); restartTimer(); };
+      next.onclick = null;
     }
+    // Capture the control click before the linked hero image can handle it.
+    // Rebind safely when the gallery refreshes so the active slide state stays current.
+    if (root._pcHeroControlHandler) root.removeEventListener("click", root._pcHeroControlHandler, true);
+    root._pcHeroControlHandler = event => {
+      const control = event.target.closest("#heroSlidePrev, #heroSlideNext");
+      if (!control || control.hidden || !hasMultipleSlides) return;
+      event.preventDefault();
+      event.stopPropagation();
+      move(control.id === "heroSlideNext" ? 1 : -1);
+      restartTimer();
+    };
+    root.addEventListener("click", root._pcHeroControlHandler, true);
     function restartTimer() {
       if (heroSlideTimer) window.clearInterval(heroSlideTimer);
       heroSlideTimer = null;
