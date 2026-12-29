@@ -458,5 +458,9 @@ button,a,.button,.header-cta,.footer-map-directions{-webkit-tap-highlight-color:
 /* Keep hero controls above the linked image/caption stacking contexts on touch and desktop. */
 .hero-slider{isolation:isolate}
 .hero-slide-link{z-index:0}
-.hero-slide-arrow,.hero-slide-dots,.hero-slide-count{z-index:5;pointer-events:auto}
+.hero-slide-arrow,.hero-slide-dots,.hero-slide-count{z-index:20;pointer-events:auto}
 .hero-slide-arrow{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+
+/* Keep carousel controls above the linked hero image on touch and desktop. */
+.hero-slide-arrow{position:absolute;z-index:20;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero-slide-dots,.hero-slide-count{z-index:20;pointer-events:auto}
